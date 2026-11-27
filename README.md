@@ -2,7 +2,24 @@
 
 A technology adapter for working with CSV files in the OpenFlexo/FML ecosystem.
 
-**Status:** Working MVP - core functionality is stable, see [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for limitations
+**Status:** Active <!-- Active · Frozen · POC · Deprecated · Retired: same as TA-CATALOG.md -->
+
+Core functionality is stable; known defects are in [KNOWN_DEFECTS.md](KNOWN_DEFECTS.md) (`CSV-D-<n>`), planned evolutions in
+[BACKLOG.md](BACKLOG.md) (`CSV-F-<n>`).
+
+| | |
+|---|---|
+| Technology | CSV files, through Apache Commons CSV |
+| Libraries | `commons-csv` 1.14.1 |
+| Family | `DOC` · `R/W` (see the classification of `openflexo-technology-adapters/TA-CATALOG.md`) |
+| Resource factories | `CSVResourceFactory` (.csv) |
+| Test resource center | `http://www.openflexo.org/test/csv` |
+
+## FML surface
+
+| Model slot | FML name | Roles | Edition actions and behaviours | Fetch requests |
+|---|---|---|---|---|
+| `CSVModelSlot` | `CSVModelSlot` | `CSVDocumentRole`, `CSVColumnRole`, `CSVRowRole`, `CSVCellRole` | `CreateCSVResource`, `AddCSVRow`, `SelectCSVRow`, `AddCSVCell`, `SelectCSVCell` | `SelectCSVCell`, `SelectCSVRow`, `SelectUniqueCSVCell`, `SelectUniqueCSVRow` |
 
 ---
 
@@ -287,7 +304,7 @@ Or just the core adapter tests:
 
 ### Test Coverage
 
-The project includes **113+ passing unit tests** covering:
+The tests cover:
 
 - **CSV Resource Management** - loading, saving, resource lifecycle
 - **CSV Model Operations** - document, row, and cell manipulation
@@ -299,7 +316,11 @@ The project includes **113+ passing unit tests** covering:
 
 There's a particularly good integration test in `BasicModel.fml` that demonstrates all the main operations in a realistic workflow - worth checking out if you're learning how to use the adapter.
 
-**Current Status:** 113/120 tests passing (see [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for details on the failing ones)
+From `openflexo-dev` (local sources of the whole platform):
+
+    ./gradlew --continue :openflexo-csv:csv-ta-test:cleanTest :openflexo-csv:csv-ta-test:test
+
+Tests run with `ignoreFailures = true`: read the `Results:` line, not the exit status.
 
 ---
 
@@ -309,7 +330,7 @@ This adapter follows the same patterns as the Excel adapter (`openflexo-xlsx`). 
 
 ### Key Design Decisions:
 
-1. **In-memory model** - whole CSV loaded into memory (see performance notes in KNOWN_ISSUES.md)
+1. **In-memory model** - whole CSV loaded into memory (see CSV-F-2 in BACKLOG.md)
 2. **PAMELA framework** - all model objects use PAMELA annotations
 3. **Lazy loading** - CSV resources load on first access
 4. **Bidirectional relationships** - cells know their rows, rows know their document, etc.
@@ -348,7 +369,7 @@ Make sure you're working with a writable resource center (not a JAR-based one).
 
 Found a bug? Want to add a feature?
 
-1. Check [KNOWN_ISSUES.md](KNOWN_ISSUES.md) first
+1. Check [KNOWN_DEFECTS.md](KNOWN_DEFECTS.md) first
 2. Write a test case that demonstrates the issue
 3. Fix it
 4. Make sure all tests still pass
@@ -370,10 +391,5 @@ See individual file headers for details.
 
 ## Questions?
 
-Ping me (Mouad) or check the OpenFlexo documentation.
-
-The implementation is based on the PAMELA framework and FML specifications - those docs are your friends if you want to understand how this works under the hood.
-
----
-
-**- Mouad, December 2025**
+Open an issue: https://github.com/openflexo-team/openflexo-csv/issues. The implementation is based on the PAMELA framework and the
+FML specification, whose documentation explains how it works under the hood.

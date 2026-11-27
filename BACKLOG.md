@@ -28,3 +28,29 @@ even invalid (an `FMLResolutionError`; they were skipped); a negative index and 
 cell to copy of `AddCSVCell` are evaluated before the cell is created.
 
 **Verified (2026-11-16).** csv-ta-test 117 green; ECJ compiles csv-ta. No new test.
+
+## Performance
+
+### CSV-F-2 — Load large CSV files and reach cells quickly  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-csv#4](https://github.com/openflexo-team/openflexo-csv/issues/4)
+
+**Problem.** A CSV document is loaded whole into memory, and a cell is found by going through the list of cells. Files of more
+than 100 MB, and wide files (100 columns or more) under heavy cell access, were never tested.
+
+**Options.** Measure first (files of 10, 100 and 500 MB). Then an index of the cells by row and column; a streaming load only if
+the measures call for it.
+
+**Origin.** The former `KNOWN_ISSUES.md` of the 2025 MVP, section "Performance notes".
+
+## Evolutions
+
+### CSV-F-3 — Remaining items of the 2025 roadmap  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-csv#5](https://github.com/openflexo-team/openflexo-csv/issues/5)
+
+**Problem.** The roadmap of the 2025 MVP (former `KNOWN_ISSUES.md`) lists items not done yet: lookup of a column by its name,
+validation of the structure of a CSV file (same number of fields on every row), clearer error messages, and utilities to
+generate CSV files.
+
+**To do.** Split into one entry per item when one of them is taken up; the path bindings are CSV-D-1.
